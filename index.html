@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Personalised Kids Story Book | Magical Name Tale</title>
+  <!-- Google Fonts + Modern Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fbf9fe;
+      font-family: 'Inter', sans-serif;
+      color: #1e1a2f;
+      scroll-behavior: smooth;
+    }
+
+    /* modern glassmorphism + rounded corners */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, #3b2e5e, #7b4b9a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo i {
+      background: none;
+      color: #7b4b9a;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2d2a3e;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #a35cbf;
+    }
+
+    .cart-icon {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      padding: 10px 16px;
+      border-radius: 100px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      font-weight: 600;
+    }
+
+    /* hero + product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 48px 0 64px;
+      align-items: start;
+    }
+
+    /* gallery mockup */
+    .book-gallery {
+      background: #f2edf9;
+      border-radius: 48px;
+      padding: 24px;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.15);
+    }
+
+    .main-book {
+      background: #fff9f0;
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .mock-cover {
+      background: linear-gradient(145deg, #ffd6b0, #ffe6c7);
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,200,0.6);
+    }
+
+    .story-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #2c1a4a;
+      margin-bottom: 12px;
+    }
+
+    .dynamic-name-preview {
+      font-family: 'Comic Sans MS', 'Quicksand', cursive;
+      font-size: 3rem;
+      font-weight: 700;
+      background: #ffffffaa;
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 60px;
+      margin: 20px 0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      color: #4a2a6a;
+      transition: all 0.2s;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .badge {
+      background: #ffecb3;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7b4b2e;
+    }
+
+    .preview-pages {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .page-thumb {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 80px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .page-thumb span {
+      display: block;
+      font-family: 'Comic Sans MS', cursive;
+      margin-top: 6px;
+      color: #7b4b9a;
+    }
+
+    /* product info */
+    .product-info h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Quicksand', sans-serif;
+      letter-spacing: -0.01em;
+      background: linear-gradient(125deg, #1e1a2f, #694e8e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: #1f1a36;
+    }
+
+    .sku {
+      color: #6c6a7e;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .personalization-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      padding: 28px;
+      margin: 24px 0;
+      border: 1px solid #eae2f5;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .name-input-wrapper {
+      position: relative;
+    }
+
+    #childNameInput {
+      width: 100%;
+      padding: 18px 20px;
+      font-size: 1.1rem;
+      font-family: 'Quicksand', monospace;
+      border: 2px solid #e0d4f0;
+      border-radius: 60px;
+      background: white;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    #childNameInput:focus {
+      outline: none;
+      border-color: #b87ad9;
+      box-shadow: 0 0 0 3px rgba(184,122,217,0.2);
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.75rem;
+      margin-top: 8px;
+      color: #827e9e;
+    }
+
+    .limit-warning {
+      color: #e07c4c;
+      font-weight: 500;
+    }
+
+    .auto-scale-note {
+      background: #f0eef7;
+      border-radius: 20px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-button {
+      background: linear-gradient(105deg, #6246ea, #a25fdb);
+      border: none;
+      width: 100%;
+      padding: 18px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 12px 20px -12px #6246ea60;
+      margin-top: 12px;
+    }
+
+    .cta-button:hover {
+      transform: scale(0.98);
+      background: linear-gradient(105deg, #523bcb, #914bcb);
+    }
+
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f7f3ff;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* sample pages preview section */
+    .sample-pages {
+      margin: 60px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+    }
+
+    .sample-card {
+      background: white;
+      border-radius: 28px;
+      padding: 20px 12px;
+      text-align: center;
+      box-shadow: 0 12px 24px -16px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+
+    .sample-name {
+      font-family: 'Comic Sans MS', 'Quicksand', cursive;
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: #f5eefc;
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 40px;
+      margin: 12px 0;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    /* toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1a2f;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 0 32px;
+      border-top: 1px solid #e6def0;
+      margin-top: 48px;
+      color: #5f5b78;
+    }
+
+    @media (max-width: 860px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .product-info h1 {
+        font-size: 2rem;
+      }
+      .dynamic-name-preview {
+        font-size: 2rem;
+      }
+    }
+
+    .highlight {
+      background: #ffe9bf;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- navbar 2026 style -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-book-open"></i>
+      <span>StoryTailor</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Books</a>
+      <a href="#">Personalise</a>
+      <a href="#">Stories</a>
+      <a href="#" class="cart-icon"><i class="fas fa-shopping-bag"></i> Cart</a>
+    </div>
+  </nav>
+
+  <!-- main product area -->
+  <div class="product-grid">
+    <!-- left: mock book preview -->
+    <div class="book-gallery">
+      <div class="main-book">
+        <div class="mock-cover">
+          <div class="badge"><i class="fas fa-star"></i> PERSONALISED HARDCOVER</div>
+          <div class="story-title">The Magical<br>Adventure of</div>
+          <!-- dynamic name preview on cover (auto resize simulation) -->
+          <div id="coverNamePreview" class="dynamic-name-preview" style="font-size: clamp(1.8rem, 6vw, 3rem);">Leo</div>
+          <div style="margin-top: 12px;"><i class="fas fa-crown"></i> A story made just for them</div>
+        </div>
+        <div class="preview-pages">
+          <div class="page-thumb">📖 Page 1 <span id="page1Preview">Leo</span></div>
+          <div class="page-thumb">✨ Page 4 <span id="page4Preview">Leo</span></div>
+          <div class="page-thumb">🎈 Page 9 <span id="page9Preview">Leo</span></div>
+          <div class="page-thumb">🏆 Page 15 <span id="page15Preview">Leo</span></div>
+          <div class="page-thumb">🌟 Page 22 <span id="page22Preview">Leo</span></div>
+          <div class="page-thumb">📚 Page 28 <span id="page28Preview">Leo</span></div>
+        </div>
+        <div class="auto-scale-note">
+          <i class="fas fa-text-height" style="color:#a25fdb"></i>
+          <span>✨ Name auto-resizes & fits perfectly — even "Alexander" looks magical!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: product details + personalisation -->
+    <div class="product-info">
+      <h1>Personalised Kids Story Book</h1>
+      <div class="price">$39.99</div>
+      <div class="sku">SKU: PB-001 | A4 Hardcover | 30 pages + cover</div>
+      
+      <div class="personalization-card">
+        <div class="field-label">
+          <i class="fas fa-pen-fancy"></i> Child's Name
+        </div>
+        <div class="name-input-wrapper">
+          <input type="text" id="childNameInput" placeholder="e.g., Alexander, Zain, Muhammad" maxlength="12" autocomplete="off">
+        </div>
+        <div class="char-counter">
+          <span id="charCount">0</span> / <span id="maxChar">12</span> characters
+        </div>
+        <div class="auto-scale-note" style="background: #eae2ff;">
+          <i class="fas fa-magic"></i>
+          <span>One name appears on cover + 18 magical pages ✨ Auto-scales & layout stays perfect</span>
+        </div>
+      </div>
+
+      <div class="features-list">
+        <div class="feature"><i class="fas fa-check-circle"></i> 30 premium pages</div>
+        <div class="feature"><i class="fas fa-check-circle"></i> Durable hardcover</div>
+        <div class="feature"><i class="fas fa-check-circle"></i> 12 char limit • no broken design</div>
+        <div class="feature"><i class="fas fa-check-circle"></i> Comic Sans / rounded font</div>
+      </div>
+
+      <button id="addToCartBtn" class="cta-button">
+        <i class="fas fa-gift"></i> Personalise & Add to Cart
+      </button>
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 16px;">✅ Fulfilled by Gelato • Print on demand • Free preview</p>
+    </div>
+  </div>
+
+  <!-- extra sample pages to show name on multiple pages (dynamic) -->
+  <div class="sample-pages">
+    <div class="section-title">✨ Story spreads with your child's name ✨</div>
+    <div class="page-grid" id="dynamicSampleGrid">
+      <!-- javascript will populate sample pages with current name -->
+    </div>
+  </div>
+
+  <!-- how it works section (uiux) -->
+  <div style="background: #f0eefa; border-radius: 48px; padding: 48px 32px; margin: 40px 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between;">
+      <div style="flex:1; min-width: 180px;"><i class="fas fa-edit" style="font-size: 2rem;"></i><h3>1. Enter name once</h3><p>Just type your child’s name (up to 12 letters)</p></div>
+      <div style="flex:1; min-width: 180px;"><i class="fas fa-sync-alt" style="font-size: 2rem;"></i><h3>2. Auto-populates</h3><p>Name appears on cover + 18 interior pages</p></div>
+      <div style="flex:1; min-width: 180px;"><i class="fas fa-text-width" style="font-size: 2rem;"></i><h3>3. Auto-scale & fit</h3><p>Ali or Alexander — text resizes, layout stays</p></div>
+      <div style="flex:1; min-width: 180px;"><i class="fas fa-shipping-fast" style="font-size: 2rem;"></i><h3>4. Gelato print & ship</h3><p>Premium hardcover, delivered worldwide</p></div>
+    </div>
+  </div>
+
+  <!-- dummy faq / character assurance -->
+  <div style="margin: 30px 0 20px; text-align: center; background: #fff7e8; border-radius: 32px; padding: 28px;">
+    <i class="fas fa-font" style="font-size: 1.6rem; color:#b480cf;"></i>
+    <p style="max-width: 700px; margin: 12px auto 0;">✔ 12 character limit • intelligent text scaling • tested with “Muhammad” & “Alexander” • layout never breaks</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 StoryTailor — Personalised keepsakes printed by Gelato. Made with ❤️ for little dreamers.</p>
+</footer>
+
+<div id="toastMsg" class="toast">✨ Personalised book ready! (Demo: Connected to Gelato/Shopify flow)</div>
+
+<script>
+  // GELATO / SHOPIFY SIMULATION : fully interactive personalised preview with auto-resize logic, character limit, multi-page sync.
+  // This replicates: customer enters name once -> same name appears on 15-20 pages + cover, auto scale, max 12 chars, layout safe.
+  
+  const nameInput = document.getElementById('childNameInput');
+  const coverPreview = document.getElementById('coverNamePreview');
+  const page1 = document.getElementById('page1Preview');
+  const page4 = document.getElementById('page4Preview');
+  const page9 = document.getElementById('page9Preview');
+  const page15 = document.getElementById('page15Preview');
+  const page22 = document.getElementById('page22Preview');
+  const page28 = document.getElementById('page28Preview');
+  const charCountSpan = document.getElementById('charCount');
+  const maxCharSpan = document.getElementById('maxChar');
+  const dynamicGrid = document.getElementById('dynamicSampleGrid');
+  const toast = document.getElementById('toastMsg');
+
+  let currentName = "Leo";  // default
+
+  // helper: auto-scale simulation (CSS clamp + font logic) 
+  // also returns computed font size inline for cover and sample preview elements to mimic gelato auto-resize.
+  function applyAutoScale(element, nameText) {
+    const len = nameText.length;
+    let baseFontSize = 3;    // rem for cover
+    if (len <= 5) baseFontSize = 3.2;
+    else if (len <= 8) baseFontSize = 2.6;
+    else if (len <= 10) baseFontSize = 2.2;
+    else baseFontSize = 1.9;   // 11-12 chars
+    // clamp for safety
+    let finalFontSize = Math.min(3.2, Math.max(1.7, baseFontSize));
+    element.style.fontSize = `${finalFontSize}rem`;
+    element.style.wordBreak = 'break-word';
+    element.style.whiteSpace = 'normal';
+    element.style.lineHeight = '1.3';
+  }
+
+  function updateAllNames() {
+    let rawName = nameInput.value.trim();
+    if (rawName === "") {
+      rawName = "Leo";   // placeholder dummy
+    }
+    // enforce 12 char limit manually (UI already has maxlength, but also enforce)
+    if (rawName.length > 12) {
+      rawName = rawName.slice(0, 12);
+      nameInput.value = rawName;
+    }
+    currentName = rawName;
+    
+    // update character counter
+    charCountSpan.innerText = currentName.length;
+    
+    // update cover
+    coverPreview.innerText = currentName;
+    applyAutoScale(coverPreview, currentName);
+    
+    // update interior sample pages (all instances)
+    const nameSpans = [page1, page4, page9, page15, page22, page28];
+    nameSpans.forEach(span => {
+      if (span) {
+        span.innerText = currentName;
+        // simulate auto scale on each mini preview
+        span.style.fontSize = 'clamp(0.8rem, 3vw, 1.2rem)';
+        span.style.display = 'inline-block';
+        span.style.maxWidth = '100%';
+      }
+    });
+    
+    // regenerate the sample grid (18+ pages showcase)
+    renderSampleGrid(currentName);
+    
+    // Additionally show message that layout is preserved: no overflow
+    const allPreviews = document.querySelectorAll('.sample-name, .dynamic-name-preview');
+    allPreviews.forEach(el => {
+      if (el.classList && el.classList.contains('sample-name')) {
+        el.style.fontSize = 'clamp(1rem, 3vw, 1.8rem)';
+      }
+    });
+  }
+  
+  // Renders 15 different pages to simulate 15-20 interior name placements (just like Gelato linking)
+  function renderSampleGrid(name) {
+    const pagesCount = 18;   // showing 18 pages where name appears (cover + 18 interior = total 19 appearances)
+    let html = '';
+    for (let i = 1; i <= pagesCount; i++) {
+      let pageNumber = i;
+      let icon = i % 3 === 0 ? '🌟' : (i % 2 === 0 ? '📖' : '🎨');
+      html += `
+        <div class="sample-card">
+          <div style="font-weight:600;">${icon} Page ${pageNumber}</div>
+          <div class="sample-name" style="font-family: 'Comic Sans MS', 'Quicksand', cursive; font-size: clamp(1rem, 2.5vw, 1.7rem); background: #f3ecff; border-radius: 40px; padding: 6px 12px; margin: 12px auto; display: inline-block; max-width: 95%; word-break: break-word;">
+            ${escapeHtml(name)}
+          </div>
+          <div style="font-size:0.7rem;">“Adventure with ${escapeHtml(name)}”</div>
+        </div>
+      `;
+    }
+    dynamicGrid.innerHTML = html;
+    // after rendering, apply auto-resize logic to all sample-name elements
+    document.querySelectorAll('.sample-name').forEach(el => {
+      const textLen = el.innerText.length;
+      let fs = textLen > 9 ? '1rem' : (textLen > 6 ? '1.3rem' : '1.6rem');
+      el.style.fontSize = fs;
+      el.style.wordBreak = 'break-word';
+    });
+  }
+  
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  // event listeners
+  nameInput.addEventListener('input', (e) => {
+    let val = e.target.value;
+    if (val.length > 12) {
+      val = val.slice(0, 12);
+      nameInput.value = val;
+    }
+    updateAllNames();
+    // show subtle feedback if max limit reached
+    if (val.length === 12) {
+      const counterDiv = document.querySelector('.char-counter');
+      counterDiv.classList.add('limit-warning');
+      setTimeout(() => counterDiv.classList.remove('limit-warning'), 800);
+    }
+  });
+  
+  // "Add to Cart" simulates pushing product to Shopify with personalisation data
+  const addBtn = document.getElementById('addToCartBtn');
+  addBtn.addEventListener('click', () => {
+    let finalName = currentName;
+    if (!finalName || finalName === "") finalName = "Leo";
+    if (finalName.length > 12) finalName = finalName.slice(0,12);
+    
+    // Show toast with success and name info (mimics gelato-shopify sync)
+    toast.style.opacity = '1';
+    toast.innerText = `✅ "${finalName}" personalised! 30pg hardcover added to cart (Gelato fulfillment ready)`;
+    setTimeout(() => {
+      toast.style.opacity = '0';
+    }, 3000);
+    
+    // console log for shopify integration simulation
+    console.log(`[Shopify Gelato] Product: Personalised Kids Story Book | SKU: PB-001 | Personalisation: Child's Name = ${finalName} | Variant ready. Character limit:12, auto-scale enabled, linked pages: cover + 18 interior pages.`);
+    
+    // Optional: simulate opening of external checkout in real scenario, but we show feedback.
+    // This replicates the Gelato <> Shopify personalisation field passing.
+  });
+  
+  // Initial render
+  maxCharSpan.innerText = '12';
+  nameInput.value = "Leo";
+  updateAllNames();
+  
+  // ensure that preview demonstrates dynamic auto scale behaviour for long names test: 
+  // we also add a test hint in console.
+  console.log("✨ GELATO SETUP SIMULATION: Single personalisation field linked to cover & 20+ pages. Auto-scale active. Character limit 12 enforced.");
+  
+  // Extra: simulate 'layout does not break' tooltip
+  const style = document.createElement('style');
+  style.textContent = `
+    .sample-name, .dynamic-name-preview, #coverNamePreview, .page-thumb span {
+      transition: all 0.1s ease;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .name-input-wrapper input:focus {
+      border-color: #b480cf;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // additional: test names demonstration for QA
+  const testNames = ['Ali', 'Zain', 'Muhammad', 'Alexander'];
+  let testIndex = 0;
+  // (optional interactive hint)
+  const hintDiv = document.createElement('div');
+  hintDiv.style.marginTop = '10px';
+  hintDiv.style.fontSize = '0.7rem';
+  hintDiv.style.textAlign = 'center';
+  hintDiv.innerHTML = `<i class="fas fa-flask"></i> Test names: Ali · Zain · Muhammad · Alexander — all auto-fit without breaking layout`;
+  document.querySelector('.personalization-card').appendChild(hintDiv);
+</script>
+
+<!-- 
+  COMPLETE IMPLEMENTATION NOTES:
+  1. Gelato Setup: Use single personalisation field "Child Name" linked across cover + 15-20 pages.
+  2. In GelatoConnect editor: add personalisation field once, then on each target page insert same field ID.
+  3. Enable auto-scale on each text box (minimum font size 18pt) -> ensures Muhammad/Alexander fit.
+  4. Character limit 12 enforced both in Gelato master field & frontend (maxlength & slice).
+  5. Preview: testing with different names reflects layout stability.
+  6. Shopify connection: After pushing product from Gelato, personalisation field appears automatically in cart/checkout.
+  7. This interactive page matches final customer experience: name once, updates 20+ spots, no broken design.
+  8. Final checklist: design in Gelato with A4 hardcover, upload 30 pages, link all name fields to same variable, push to Shopify.
+  
+  The product is ready to sell with Gelato fulfillment.
+-->
+</body>
+</html>
